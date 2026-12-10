@@ -354,6 +354,9 @@ CCTV_CDN = [
     "https://ldncctvwbcdbyte.volcfcdn.com/ldncctvwbcd/cdrmld{ch}_1/index.m3u8?BR=td",
     "https://ldcctvwbcdbd.a.bdydns.com/ldcctvwbcd/cdrmld{ch}_1/index.m3u8?BR=td",
 ]
+# 公开聚合里的海外盗播节点段：不纳入央视备用池（合规 + 稳定性考虑）
+CCTV_OVERSEAS = ("38.75.", "74.91.", "173.208.", "198.204.", "204.12.",
+                 "104.152.", "154.8.", "82.157.", "116.52.", "antik.sk")
 INTL_PROBE_TIMEOUT = 6.0
 INTL_PROBE_WORKERS = 10
 CCTV_MIN_CHANNELS = 5         # 少于这个数就认为本次探测失败，保留旧文件
@@ -606,6 +609,78 @@ def _stream_res(url, timeout=6):
     except Exception:
         return None
     return None
+
+
+def _stream_compat(url, timeout=6):
+    """抓第一个 TS 分片解 SPS，返回 (宽, 高, profile_idc)；失败返回 None。"""
+    H = {"User-Agent": USER_AGENT}
+    try:
+        r = requests.get(url, timeout=timeout, headers=H, verify=False)
+        if r.status_code != 200:
+            return None
+        ts = _cctv_first(r.text, url, ".ts")
+        if not ts:
+            sub = _cctv_first(r.text, url, ".m3u8")
+            if not sub:
+                return None
+            r2 = requests.get(sub, timeout=timeout, headers=H, verify=False)
+            if r2.status_code != 200:
+                return None
+            ts = _cctv_first(r2.text, sub, ".ts")
+            if not ts:
+                return None
+        buf = b""
+        tr = requests.get(ts, timeout=timeout + 4, headers=H, verify=False, stream=True)
+        if tr.status_code != 200:
+            tr.close()
+            return None
+        for c in tr.iter_content(16384):
+            buf += c
+            if len(buf) >= 8192 and re.search(rb"\x00\x00\x01\x67", buf):
+                break
+            if len(buf) > 192 * 1024:
+                break
+        tr.close()
+        m = re.search(rb"\x00\x00\x01\x67", buf)
+        if not m:
+            return None
+        i = m.end()
+        prof = buf[i] if i < len(buf) else 0
+        nxt = buf.find(b"\x00\x00\x01", i)
+        raw = buf[i:nxt] if nxt != -1 else buf[i:i + 64]
+        clean = bytearray()
+        k = 0
+        while k < len(raw):
+            if k + 2 < len(raw) and raw[k] == 0 and raw[k + 1] == 0 and raw[k + 2] == 3:
+                clean += raw[k:k + 2]; k += 3
+            else:
+                clean.append(raw[k]); k += 1
+        try:
+            w, hh = _sps_wh(bytes(clean))
+            if 200 <= w <= 8000 and 100 <= hh <= 8000:
+                return (w, hh, prof)
+        except Exception:
+            pass
+        return (0, 0, prof)
+    except Exception:
+        return None
+
+
+# H.264 profile_idc：66 Baseline / 77 Main / 88 Extended / 100 High / 110 High10 ...
+_HIGH_PROFILES = (110, 122, 244, 44, 83, 86, 118, 128, 138, 139, 134, 135)
+
+
+def _compat_grade(w, h, prof):
+    """老盒子（RK3128H / Android 4.4）兼容分级：0 最稳，3 基本解不动。"""
+    if prof in _HIGH_PROFILES:
+        return 3
+    if h >= 2000 or w >= 3800:
+        return 3
+    if prof == 100:
+        return 1 if h <= 900 else 2
+    if prof in (66, 77, 88):
+        return 0 if h <= 900 else 1
+    return 2
 
 
 def _sat_ok(url, timeout=6):
@@ -886,27 +961,68 @@ def build_cctv_live():
     """逐个央视频道遍历三套官方 CDN，挑出真正能播的地址，生成 FongMi 直播 txt。"""
     from concurrent.futures import ThreadPoolExecutor
 
+    # 公开聚合里的公网转播线，按频道号归一化匹配，作为官方线的备用（剔除海外盗播段）
+    backup = {}
+    _codes = {c for _, c in CCTV_CHANNELS}
+    for feed in SAT_FEEDS:
+        try:
+            rf = requests.get(feed, timeout=20, headers={"User-Agent": USER_AGENT},
+                               verify=False)
+            if rf.status_code != 200:
+                continue
+            for line in rf.text.splitlines():
+                line = line.strip()
+                if "," not in line:
+                    continue
+                nm, u = line.split(",", 1)
+                nm, u = nm.strip(), u.strip()
+                if not u.startswith("http"):
+                    continue
+                if any(o in u for o in CCTV_OVERSEAS):
+                    continue
+                mm = re.search(r"CCTV\s*-?\s*(\d+)", nm, re.I)
+                if not mm:
+                    continue
+                code_b = "cctv" + mm.group(1)
+                if "4K" in nm.upper() or "超高清" in nm:
+                    code_b = "cctv4k"
+                elif "+" in nm or "＋" in nm:
+                    code_b = "cctv5plus"
+                if code_b not in _codes:
+                    continue
+                backup.setdefault(code_b, [])
+                if u not in backup[code_b]:
+                    backup[code_b].append(u)
+        except Exception:
+            pass
+
     def _probe_one(item):
         name, code = item
         if _tight(120):
             return ("miss", name, code, [], 0)
         why = ""
-        urls = []          # 这个频道所有能播的线路，越多越稳
-        for cdn in CCTV_CDN:
+        cands = [cdn.format(ch=code) for cdn in CCTV_CDN]
+        cands += backup.get(code, [])
+        urls = []          # (url, ms, grade, w, hh)；grade 低的兼容好，排前面
+        for url in cands[:6]:
             if _tight(150):
                 break
-            url = cdn.format(ch=code)
             ok, ms, n, why = _cctv_stream_ok(url)
-            if ok:
-                urls.append((url, ms))
+            if not ok:
+                continue
+            comp = _stream_compat(url) or (0, 0, 0)
+            w, hh, prof = comp
+            grade = _compat_grade(w, hh, prof)
+            urls.append((url, ms, grade, w, hh))
         if urls:
+            urls.sort(key=lambda x: (x[2], x[1]))
             return ("hit", name, code, urls, 0)
         # 三套全挂且是 404/403 → 该频道有版权限制，别写死链进去
         if "404" in why or "403" in why:
             return ("dead", name, code, [], 0)
         return ("miss", name, code, [], 0)
 
-    res = _pool_run(_probe_one, CCTV_CHANNELS, INTL_PROBE_WORKERS, 60, "央视探测")
+    res = _pool_run(_probe_one, CCTV_CHANNELS, INTL_PROBE_WORKERS, 100, "央视探测")
     # 阶段超时被放弃的频道按 miss 占位，走固定地址兜底，保证不丢台
     _seen = {x[1] for x in res}
     for _nm, _code in CCTV_CHANNELS:
@@ -926,8 +1042,8 @@ def build_cctv_live():
     picked = []
     for kind, name, code, urls, _ in res:
         if kind == "hit":
-            for u, ms in urls:
-                picked.append((name, u, ms, 1))
+            for u, ms, grade, w, hh in urls:
+                picked.append((name, u, ms, grade))
         elif kind == "dead":
             print("[cctv] %s 三套均 404/403（版权限制），跳过" % name)
         else:
