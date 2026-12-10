@@ -354,6 +354,8 @@ CCTV_CDN = [
     "https://ldncctvwbcdbyte.volcfcdn.com/ldncctvwbcd/cdrmld{ch}_1/index.m3u8?BR=td",
     "https://ldcctvwbcdbd.a.bdydns.com/ldcctvwbcd/cdrmld{ch}_1/index.m3u8?BR=td",
 ]
+# 三套官方 CDN 模板域名：手机硬解这批流易花屏，公网转播线可达时优先排前面，官方线仅作备用
+CCTV_CDN_HOSTS = ("liveplay.myqcloud.com", "volcfcdn.com", "bdydns.com")
 # 公开聚合里的海外盗播节点段：不纳入央视备用池（合规 + 稳定性考虑）
 CCTV_OVERSEAS = ("38.75.", "74.91.", "173.208.", "198.204.", "204.12.",
                  "104.152.", "154.8.", "82.157.", "116.52.", "antik.sk")
@@ -681,6 +683,11 @@ def _compat_grade(w, h, prof):
     if prof in (66, 77, 88):
         return 0 if h <= 900 else 1
     return 2
+
+
+def _line_prefer(url):
+    """0=公网转播/IP 直连（手机实测可正常播放，优先），1=官方 CDN 模板（硬解易花屏，靠后）。"""
+    return 1 if any(h in url for h in CCTV_CDN_HOSTS) else 0
 
 
 def _sat_ok(url, timeout=6):
@@ -1019,7 +1026,7 @@ def build_cctv_live():
                 grade = _compat_grade(w, hh, prof)
             urls.append((url, ms, grade, w, hh))
         if urls:
-            urls.sort(key=lambda x: (x[2], x[1]))
+            urls.sort(key=lambda x: (_line_prefer(x[0]), x[2], x[1]))
             return ("hit", name, code, urls, 0)
         # 三套全挂且是 404/403 → 该频道有版权限制，别写死链进去
         if "404" in why or "403" in why:
