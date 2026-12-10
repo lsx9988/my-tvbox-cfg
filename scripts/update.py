@@ -1010,9 +1010,13 @@ def build_cctv_live():
             ok, ms, n, why = _cctv_stream_ok(url)
             if not ok:
                 continue
-            comp = _stream_compat(url) or (0, 0, 0)
-            w, hh, prof = comp
-            grade = _compat_grade(w, hh, prof)
+            comp = _stream_compat(url)
+            if comp is None:
+                # 可达但抓不到 SPS：封装/轨道异常，解码侧极易花屏，降到最低级垫底，不作首条
+                w, hh, prof, grade = 0, 0, 0, 3
+            else:
+                w, hh, prof = comp
+                grade = _compat_grade(w, hh, prof)
             urls.append((url, ms, grade, w, hh))
         if urls:
             urls.sort(key=lambda x: (x[2], x[1]))
