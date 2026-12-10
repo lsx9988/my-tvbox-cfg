@@ -54,6 +54,8 @@ jobs:
           git add -A output/ README.md
           git add download.html 2>/dev/null || true
           git diff --staged --quiet || git commit -m "daily update $(date -u +%Y-%m-%d)"
+          # checkout 后远端可能又前进（并发运行/人工推送），先 rebase 再推，避免 non-fast-forward 被拒
+          git pull --rebase origin main || git rebase --abort
           git push
       # jsDelivr 对同一路径有最长 12 小时缓存且忽略 query 参数，主动清理，
       # 避免手机端长时间拉到旧配置
