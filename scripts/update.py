@@ -86,6 +86,37 @@ def _stage(name, t0):
     print("[time] %-10s %5.1fs（累计 %5.1fs）" % (name, time.time() - t0, time.time() - _T0), flush=True)
 
 
+def _pool_run(fn, items, workers, stage_timeout, label=""):
+    """并发跑 fn，stage_timeout 秒内没跑完的任务直接放弃，主线程不再等待。
+
+    纯 Python 超时（不依赖 SIGALRM）：线程池等待在 condition 上，信号不一定能
+    及时打断阻塞中的 worker；这里用 wait(timeout) + shutdown(wait=False) 保证阶段
+    一定在 stage_timeout 内返回，已完成的结果照常保留，未完成的丢给兜底逻辑。
+    """
+    from concurrent.futures import ThreadPoolExecutor, wait
+    items = list(items)
+    if not items:
+        return []
+    ex = ThreadPoolExecutor(max_workers=workers)
+    fs = {ex.submit(fn, it): it for it in items}
+    done, not_done = wait(fs, timeout=stage_timeout, return_when="ALL_COMPLETED")
+    out = []
+    for f in done:
+        try:
+            r = f.result()
+            if r is not None:
+                out.append(r)
+        except Exception:
+            pass
+    if not_done:
+        print("[budget] %s 阶段超时 %ds：放弃 %d 个未完成任务"
+              % (label or "probe", stage_timeout, len(not_done)), flush=True)
+        for f in not_done:
+            f.cancel()
+    ex.shutdown(wait=False, cancel_futures=True)
+    return out
+
+
 class _BudgetStop(Exception):
     """预算到点：中断当前探测，用已有结果收尾。"""
 
@@ -613,10 +644,13 @@ def build_satellite_live():
         except Exception as e:
             print("[sat] 源异常: %s" % e)
 
-    # 同名频道多条线路，全部拿去测，取最快的
+    # 同名频道多条线路；trust 服务器排前，每台只取前 4 条候选，避免几十条线路逐条拖时间
     by_name = {}
     for n, u in raw:
         by_name.setdefault(n, []).append(u)
+    for n, urls in by_name.items():
+        urls.sort(key=lambda u: 0 if any(h in u for h in SAT_TRUST_HOSTS) else 1)
+        by_name[n] = urls[:4]
 
     def _probe(pair):
         """测一个台的所有候选：实测可播的进 good；测不通的进 backup 兜底保留。"""
@@ -631,27 +665,29 @@ def build_satellite_live():
                 # 预算不足：本台剩下的候选不再测，直接进兜底，保证不丢台
                 backup.extend(urls[i:])
                 break
-            ok, ms, why = _sat_ok(u)
+            ok, ms, why = _sat_ok(u, timeout=4)
             if ok:
-                w, hh = _stream_res(u) or (0, 0)
-                good.append((w * hh, ms, u))
+                good.append((ms, u))
             else:
                 backup.append(u)
         if good:
+            # 只给最快的一条拉分辨率，其余线路复用其清晰度档位，省下一半探测
+            good.sort(key=lambda x: x[0])
+            w, hh = _stream_res(good[0][1]) or (0, 0)
+            ranked = [(w * hh, ms, u) for ms, u in good]
             # 机器识别不出台名，先把「实测号表正确」的服务器排前面，再比清晰度、延迟
             def _rank(it):
                 u = it[2]
                 trust = 0 if any(h in u for h in SAT_TRUST_HOSTS) else 1
                 return (trust, -it[0], it[1])
-            good.sort(key=_rank)
-            return (n, [(ms, u) for _area, ms, u in good[:SAT_LINES_PER_CH]], True)
+            ranked.sort(key=_rank)
+            return (n, [(ms, u) for _area, ms, u in ranked[:SAT_LINES_PER_CH]], True)
         if backup:
             # 未实测兜底：只留第一条，台名加标注，排到实测台之后
             return (n, [(99999, backup[0])], False)
         return None
 
-    with ThreadPoolExecutor(max_workers=20) as ex:
-        got = [x for x in ex.map(_probe, list(by_name.items())) if x]
+    got = _pool_run(_probe, list(by_name.items()), 20, 180, "卫视探测")
 
     # 实测台排前（按最快线路延迟），兜底未实测台排后，各自设上限
     verified = [x for x in got if x[2]]
@@ -831,8 +867,7 @@ def build_movie_live():
             return (std, [(u, 9999) for _t, _m, u in unknown[:MOVIE_LINES_PER_CH]], True)
         return None
 
-    with ThreadPoolExecutor(max_workers=16) as ex:
-        got = [x for x in ex.map(_probe, list(raw.items())) if x]
+    got = _pool_run(_probe, list(raw.items()), 16, 90, "电影探测")
 
     # 排序按「来源级别」而不是「测通与否」：境外测不通的官方 CDN 也要排在
     # 咪咕/第三方前面，客户端先试的永远是台自己的官方线路
@@ -871,8 +906,12 @@ def build_cctv_live():
             return ("dead", name, code, [], 0)
         return ("miss", name, code, [], 0)
 
-    with ThreadPoolExecutor(max_workers=INTL_PROBE_WORKERS) as ex:
-        res = list(ex.map(_probe_one, CCTV_CHANNELS))
+    res = _pool_run(_probe_one, CCTV_CHANNELS, INTL_PROBE_WORKERS, 60, "央视探测")
+    # 阶段超时被放弃的频道按 miss 占位，走固定地址兜底，保证不丢台
+    _seen = {x[1] for x in res}
+    for _nm, _code in CCTV_CHANNELS:
+        if _nm not in _seen:
+            res.append(("miss", _nm, _code, [], 0))
 
     hits = [x for x in res if x[0] == "hit"]
     print("[cctv] 官网实测通过 %d/%d 个频道" % (len(hits), len(CCTV_CHANNELS)))
@@ -910,7 +949,8 @@ def build_cctv_live():
     # 同一个台写多行 → FongMi 会合并成同一频道的多条线路，前一条挂了自动换下一条
     lines = ["央视频道,#genre#"]
     for name, url, ms, n in picked:
-        lines.append(name + "," + url)
+        disp = name + ("（4K·老盒子慎选）" if "4K" in name else "")
+        lines.append(disp + "," + url)
         # CCTV-6 官方线在前，运营商转播做备用
         if name == "CCTV-6 电影":
             for bu, bms in movie_backup.get(name, []):
@@ -1112,8 +1152,7 @@ def clean_sites(sites, probe=True):
                 return (it[0], it[1], ("unknown", 99999))
             return (it[0], it[1], _site_alive((it[1].get("api") or "").strip()))
 
-        with ThreadPoolExecutor(max_workers=SITE_PROBE_WORKERS) as ex:
-            results = list(ex.map(_probe_site, probe_list))
+        results = _pool_run(_probe_site, probe_list, SITE_PROBE_WORKERS, 180, "点播探测")
         for idx, s, (state, dt) in results:
             if state == "ok":
                 direct.append((dt, idx, s))
