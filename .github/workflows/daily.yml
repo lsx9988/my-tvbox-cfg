@@ -54,8 +54,13 @@ jobs:
           git add -A output/ README.md
           git add download.html 2>/dev/null || true
           git diff --staged --quiet || git commit -m "daily update $(date -u +%Y-%m-%d)"
-          # checkout 后远端可能又前进（并发运行/人工推送），先 rebase 再推，避免 non-fast-forward 被拒
-          git pull --rebase origin main || git rebase --abort
+          # output 为每次全量重写的产物；远端若已有更新提交，合并冲突一律保留本次本地新生成版本，
+          # 不再走 rebase（rebase 遇产物冲突会卡住并停在未合并状态，导致推送 non-fast-forward 被拒）
+          git fetch origin main
+          git merge origin/main --no-edit -X ours || true
+          git checkout --ours -- output/ README.md download.html 2>/dev/null || true
+          git add -A output/ README.md download.html 2>/dev/null || true
+          git commit --no-edit || true
           git push
       # jsDelivr 对同一路径有最长 12 小时缓存且忽略 query 参数，主动清理，
       # 避免手机端长时间拉到旧配置
