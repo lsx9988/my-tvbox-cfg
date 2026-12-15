@@ -436,6 +436,14 @@ SAT_ALIAS = {
     "南方卫视":     "大湾区卫视",
 }
 
+# ============ 外部聚合源 iptv4（上游自行刷新，仓库只透传，不验活） ============
+# 上游 live.zbds.top 每 6 小时自行验活刷新；仓库每日打包时仅把最新清单同步落库，
+# 不纳入本仓库的逐条可达性探测 / 解码兼容分级循环，挂了由上游负责修复。
+IPTV4_FEED = "https://live.zbds.top/tv/iptv4.txt"
+IPTV4_GROUP = "iptv4"
+# 境外盗播 / 海外节点域名：与央视备用池同口径，不纳入
+IPTV4_DROP_HOSTS = ("0472.org", "ebs.co.kr", "streamlock.net", "wns.live")
+
 # ============ 电影 / 影视频道 ============
 # 官方 CDN 优先，拿不到才退到运营商持牌转播。已实测：
 #   · 央视 / CCTV-6 走 tv.cctv.com（在 build_cctv_live 里处理），官方
@@ -964,6 +972,53 @@ def build_movie_live():
     return got
 
 
+def build_iptv4_live():
+    """透传上游 iptv4 聚合清单：不验活、不解码分级，仅清洗广告/录播/境外段。
+
+    上游自行每 6 小时刷新并验活，仓库只在每日打包时把最新清单同步落库，
+    线路可达性由上游负责；失败时返回空列表，不影响其余直播分组。
+    """
+    try:
+        r = requests.get(IPTV4_FEED, timeout=20,
+                         headers={"User-Agent": USER_AGENT}, verify=False)
+        if r.status_code != 200:
+            print("[iptv4] 拉取失败 HTTP %d，跳过该分组" % r.status_code)
+            return []
+        text = r.content.decode("utf-8", "replace")
+    except Exception as e:
+        print("[iptv4] 拉取异常 %s，跳过该分组" % e)
+        return []
+
+    rows, seen = [], set()
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line or line.endswith("#genre#") or "," not in line:
+            continue
+        name, url = line.split(",", 1)
+        name, url = name.strip(), url.strip()
+        if not url.startswith("http"):
+            continue
+        low = url.lower()
+        # 录播 MP4 / 捐赠视频 / 官网广告行
+        if ".mp4" in low:
+            continue
+        if name in ("更新时间",) or "支持作者" in name or "izbds.com" in low:
+            continue
+        # 境外盗播 IP 段 + 海外节点域名，同央视备用池口径
+        if any(o in low for o in CCTV_OVERSEAS):
+            continue
+        if any(h in low for h in IPTV4_DROP_HOSTS):
+            continue
+        key = (name, url)
+        if key in seen:
+            continue
+        seen.add(key)
+        rows.append((name, url))
+
+    print("[iptv4] 透传 %d 条线路（未验活，上游自行刷新）" % len(rows))
+    return rows
+
+
 def build_cctv_live():
     """逐个央视频道遍历三套官方 CDN，挑出真正能播的地址，生成 FongMi 直播 txt。"""
     from concurrent.futures import ThreadPoolExecutor
@@ -1098,15 +1153,24 @@ def build_cctv_live():
             for mu, mms in mlines:
                 lines.append(mname + "," + mu)
 
+    # 外部聚合源 iptv4：整份清单独立成组，透传不验活（上游自行刷新）
+    iptv4 = build_iptv4_live()
+    if iptv4:
+        lines.append(IPTV4_GROUP + ",#genre#")
+        for iname, iurl in iptv4:
+            lines.append(iname + "," + iurl)
+
     cctv_channels = len(set(x[0] for x in picked))
     sat_channels = len(set(x[0] for x in (sats or [])))
     movie_channels = len(movie_only)
+    iptv4_channels = len(set(n for n, _ in (iptv4 or [])))
     kept = cctv_channels + sat_channels + movie_channels
 
     path = os.path.join(OUTPUT_DIR, "cctv_live.txt")
     with open(path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
-    print("[cctv] 写入 cctv_live.txt：%d 个频道" % kept)
+    print("[cctv] 写入 cctv_live.txt：%d 个频道（另 iptv4 组 %d 台 / %d 条）"
+          % (kept, iptv4_channels, len(iptv4 or [])))
     print("[cctv] 最快 5 个：%s" % [(x[0], x[2]) for x in picked[:5]])
 
     globals()["_CCTV_PROFILE"] = (cctv_channels, sat_channels,
