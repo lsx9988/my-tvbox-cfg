@@ -2133,13 +2133,17 @@ def main():
     except Exception as e:
         print("[dl] 生成失败：%s" % e)
 
+    # 探测线程池里可能还有阻塞在网络上的非守护 worker；正常 return 时解释器会
+    # join 这些线程，请求一旦挂住就拖住 job 直到 30 分钟超时被取消、Commit 被跳过。
+    # 产物已全部落盘，统一 flush 后直接终结进程，不让残留线程拖住收尾。
     if _BUDGET_STOP["hit"]:
         print("[budget] 已收尾并落盘，强制退出避免残留探测线程拖住 job", flush=True)
-        try:
-            sys.stdout.flush()
-        except Exception:
-            pass
-        os._exit(0)
+    try:
+        sys.stdout.flush()
+        sys.stderr.flush()
+    except Exception:
+        pass
+    os._exit(0)
 
 
 if __name__ == "__main__":
