@@ -1,0 +1,427 @@
+[
+ {
+  "name": "网页直播",
+  "channel": [
+   {
+    "name": "央视频-CCTV1",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600001859"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-CCTV2",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600001800"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-CCTV3",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600001801"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-CCTV4",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600001814"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-CCTV5",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600001818"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-CCTV6",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600108442"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-CCTV7",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600004092"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-CCTV8",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600001803"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-CCTV9",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600004078"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-CCTV10",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600001805"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-CCTV11",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600001806"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-CCTV12",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600001807"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-CCTV13",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600001811"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-CCTV14",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600001809"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-CCTV15",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600001815"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-CCTV16-HD",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600098637"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-CCTV16(4K)",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600099502"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-CCTV5+",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600001817"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-CCTV17",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600001810"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-CCTV4K",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600002264"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-CCTV8K",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600156816"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-CGTN",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600014550"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-CGTN法语频道",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600084704"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-CGTN俄语频道",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600084758"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-CGTN阿拉伯语频道",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600084782"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-CGTN西班牙语频道",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600084744"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-CGTN外语纪录频道",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600084781"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-北京卫视",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600002309"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-江苏卫视",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600002521"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-东方卫视",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600002483"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-浙江卫视",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600002520"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-湖南卫视",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600002475"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-湖北卫视",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600002508"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-广东卫视",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600002485"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-广西卫视",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600002509"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-黑龙江卫视",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600002498"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-海南卫视",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600002506"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-重庆卫视",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600002531"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-深圳卫视",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600002481"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-四川卫视",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600002516"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-河南卫视",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600002525"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-福建东南卫视",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600002484"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-贵州卫视",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600002490"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-江西卫视",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600002503"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-辽宁卫视",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600002505"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-安徽卫视",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600002532"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-河北卫视",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600002493"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-山东卫视",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600002513"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-天津卫视",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600152137"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-吉林卫视",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600190405"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-陕西卫视",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600190400"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-甘肃卫视",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600190408"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-宁夏卫视",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600190737"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-内蒙古卫视",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600190401"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-云南卫视",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600190402"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-山西卫视",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600190407"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-青海卫视",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600190406"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-西藏卫视",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600190403"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-中国教育电视台1频道",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600171827"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   },
+   {
+    "name": "央视频-新疆卫视",
+    "urls": [
+     "webview://https://www.yangshipin.cn/tv/home?pid=600152138"
+    ],
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+   }
+  ]
+ }
+]
