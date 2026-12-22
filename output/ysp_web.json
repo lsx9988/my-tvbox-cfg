@@ -5,34 +5,49 @@
    {
     "name": "央视频-CCTV1",
     "urls": [
-     "webview://https://www.yangshipin.cn/tv/home?pid=600001859"
+     "webview://https://www.yangshipin.cn/tv/home?pid=600001859",
+     "https://ldocctvwbcdtxy.liveplay.myqcloud.com/ldocctvwbcd/cdrmldcctv1_1_td.m3u8",
+     "https://ldncctvwbcdbyte.volcfcdn.com/ldncctvwbcd/cdrmldcctv1_1/index.m3u8?BR=td",
+     "https://ldcctvwbcdbd.a.bdydns.com/ldcctvwbcd/cdrmldcctv1_1/index.m3u8?BR=td"
     ],
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
    },
    {
     "name": "央视频-CCTV2",
     "urls": [
-     "webview://https://www.yangshipin.cn/tv/home?pid=600001800"
+     "webview://https://www.yangshipin.cn/tv/home?pid=600001800",
+     "https://ldocctvwbcdtxy.liveplay.myqcloud.com/ldocctvwbcd/cdrmldcctv2_1_td.m3u8",
+     "https://ldncctvwbcdbyte.volcfcdn.com/ldncctvwbcd/cdrmldcctv2_1/index.m3u8?BR=td",
+     "https://ldcctvwbcdbd.a.bdydns.com/ldcctvwbcd/cdrmldcctv2_1/index.m3u8?BR=td"
     ],
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
    },
    {
     "name": "央视频-CCTV3",
     "urls": [
-     "webview://https://www.yangshipin.cn/tv/home?pid=600001801"
+     "webview://https://www.yangshipin.cn/tv/home?pid=600001801",
+     "https://ldocctvwbcdtxy.liveplay.myqcloud.com/ldocctvwbcd/cdrmldcctv3_1_td.m3u8",
+     "https://ldncctvwbcdbyte.volcfcdn.com/ldncctvwbcd/cdrmldcctv3_1/index.m3u8?BR=td",
+     "https://ldcctvwbcdbd.a.bdydns.com/ldcctvwbcd/cdrmldcctv3_1/index.m3u8?BR=td"
     ],
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
    },
    {
     "name": "央视频-CCTV4",
     "urls": [
-     "webview://https://www.yangshipin.cn/tv/home?pid=600001814"
+     "webview://https://www.yangshipin.cn/tv/home?pid=600001814",
+     "https://ldocctvwbcdtxy.liveplay.myqcloud.com/ldocctvwbcd/cdrmldcctv4_1_td.m3u8",
+     "https://ldncctvwbcdbyte.volcfcdn.com/ldncctvwbcd/cdrmldcctv4_1/index.m3u8?BR=td",
+     "https://ldcctvwbcdbd.a.bdydns.com/ldcctvwbcd/cdrmldcctv4_1/index.m3u8?BR=td"
     ],
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
    },
    {
     "name": "央视频-CCTV5",
     "urls": [
+     "https://ldcctvwbcdbd.a.bdydns.com/ldcctvwbcd/cdrmldcctv5_1/index.m3u8?BR=td",
+     "https://ldocctvwbcdtxy.liveplay.myqcloud.com/ldocctvwbcd/cdrmldcctv5_1_td.m3u8",
+     "https://ldncctvwbcdbyte.volcfcdn.com/ldncctvwbcd/cdrmldcctv5_1/index.m3u8?BR=td",
      "webview://https://www.yangshipin.cn/tv/home?pid=600001818"
     ],
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
@@ -40,6 +55,9 @@
    {
     "name": "央视频-CCTV6",
     "urls": [
+     "https://ldocctvwbcdtxy.liveplay.myqcloud.com/ldocctvwbcd/cdrmldcctv6_1_td.m3u8",
+     "https://ldncctvwbcdbyte.volcfcdn.com/ldncctvwbcd/cdrmldcctv6_1/index.m3u8?BR=td",
+     "https://ldcctvwbcdbd.a.bdydns.com/ldcctvwbcd/cdrmldcctv6_1/index.m3u8?BR=td",
      "webview://https://www.yangshipin.cn/tv/home?pid=600108442"
     ],
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
@@ -47,70 +65,100 @@
    {
     "name": "央视频-CCTV7",
     "urls": [
-     "webview://https://www.yangshipin.cn/tv/home?pid=600004092"
+     "webview://https://www.yangshipin.cn/tv/home?pid=600004092",
+     "https://ldocctvwbcdtxy.liveplay.myqcloud.com/ldocctvwbcd/cdrmldcctv7_1_td.m3u8",
+     "https://ldncctvwbcdbyte.volcfcdn.com/ldncctvwbcd/cdrmldcctv7_1/index.m3u8?BR=td",
+     "https://ldcctvwbcdbd.a.bdydns.com/ldcctvwbcd/cdrmldcctv7_1/index.m3u8?BR=td"
     ],
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
    },
    {
     "name": "央视频-CCTV8",
     "urls": [
-     "webview://https://www.yangshipin.cn/tv/home?pid=600001803"
+     "webview://https://www.yangshipin.cn/tv/home?pid=600001803",
+     "https://ldocctvwbcdtxy.liveplay.myqcloud.com/ldocctvwbcd/cdrmldcctv8_1_td.m3u8",
+     "https://ldncctvwbcdbyte.volcfcdn.com/ldncctvwbcd/cdrmldcctv8_1/index.m3u8?BR=td",
+     "https://ldcctvwbcdbd.a.bdydns.com/ldcctvwbcd/cdrmldcctv8_1/index.m3u8?BR=td"
     ],
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
    },
    {
     "name": "央视频-CCTV9",
     "urls": [
-     "webview://https://www.yangshipin.cn/tv/home?pid=600004078"
+     "webview://https://www.yangshipin.cn/tv/home?pid=600004078",
+     "https://ldocctvwbcdtxy.liveplay.myqcloud.com/ldocctvwbcd/cdrmldcctv9_1_td.m3u8",
+     "https://ldncctvwbcdbyte.volcfcdn.com/ldncctvwbcd/cdrmldcctv9_1/index.m3u8?BR=td",
+     "https://ldcctvwbcdbd.a.bdydns.com/ldcctvwbcd/cdrmldcctv9_1/index.m3u8?BR=td"
     ],
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
    },
    {
     "name": "央视频-CCTV10",
     "urls": [
-     "webview://https://www.yangshipin.cn/tv/home?pid=600001805"
+     "webview://https://www.yangshipin.cn/tv/home?pid=600001805",
+     "https://ldocctvwbcdtxy.liveplay.myqcloud.com/ldocctvwbcd/cdrmldcctv10_1_td.m3u8",
+     "https://ldncctvwbcdbyte.volcfcdn.com/ldncctvwbcd/cdrmldcctv10_1/index.m3u8?BR=td",
+     "https://ldcctvwbcdbd.a.bdydns.com/ldcctvwbcd/cdrmldcctv10_1/index.m3u8?BR=td"
     ],
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
    },
    {
     "name": "央视频-CCTV11",
     "urls": [
-     "webview://https://www.yangshipin.cn/tv/home?pid=600001806"
+     "webview://https://www.yangshipin.cn/tv/home?pid=600001806",
+     "https://ldocctvwbcdtxy.liveplay.myqcloud.com/ldocctvwbcd/cdrmldcctv11_1_td.m3u8",
+     "https://ldncctvwbcdbyte.volcfcdn.com/ldncctvwbcd/cdrmldcctv11_1/index.m3u8?BR=td",
+     "https://ldcctvwbcdbd.a.bdydns.com/ldcctvwbcd/cdrmldcctv11_1/index.m3u8?BR=td"
     ],
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
    },
    {
     "name": "央视频-CCTV12",
     "urls": [
-     "webview://https://www.yangshipin.cn/tv/home?pid=600001807"
+     "webview://https://www.yangshipin.cn/tv/home?pid=600001807",
+     "https://ldocctvwbcdtxy.liveplay.myqcloud.com/ldocctvwbcd/cdrmldcctv12_1_td.m3u8",
+     "https://ldncctvwbcdbyte.volcfcdn.com/ldncctvwbcd/cdrmldcctv12_1/index.m3u8?BR=td",
+     "https://ldcctvwbcdbd.a.bdydns.com/ldcctvwbcd/cdrmldcctv12_1/index.m3u8?BR=td"
     ],
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
    },
    {
     "name": "央视频-CCTV13",
     "urls": [
-     "webview://https://www.yangshipin.cn/tv/home?pid=600001811"
+     "webview://https://www.yangshipin.cn/tv/home?pid=600001811",
+     "https://ldocctvwbcdtxy.liveplay.myqcloud.com/ldocctvwbcd/cdrmldcctv13_1_td.m3u8",
+     "https://ldncctvwbcdbyte.volcfcdn.com/ldncctvwbcd/cdrmldcctv13_1/index.m3u8?BR=td",
+     "https://ldcctvwbcdbd.a.bdydns.com/ldcctvwbcd/cdrmldcctv13_1/index.m3u8?BR=td"
     ],
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
    },
    {
     "name": "央视频-CCTV14",
     "urls": [
-     "webview://https://www.yangshipin.cn/tv/home?pid=600001809"
+     "webview://https://www.yangshipin.cn/tv/home?pid=600001809",
+     "https://ldocctvwbcdtxy.liveplay.myqcloud.com/ldocctvwbcd/cdrmldcctv14_1_td.m3u8",
+     "https://ldncctvwbcdbyte.volcfcdn.com/ldncctvwbcd/cdrmldcctv14_1/index.m3u8?BR=td",
+     "https://ldcctvwbcdbd.a.bdydns.com/ldcctvwbcd/cdrmldcctv14_1/index.m3u8?BR=td"
     ],
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
    },
    {
     "name": "央视频-CCTV15",
     "urls": [
-     "webview://https://www.yangshipin.cn/tv/home?pid=600001815"
+     "webview://https://www.yangshipin.cn/tv/home?pid=600001815",
+     "https://ldocctvwbcdtxy.liveplay.myqcloud.com/ldocctvwbcd/cdrmldcctv15_1_td.m3u8",
+     "https://ldncctvwbcdbyte.volcfcdn.com/ldncctvwbcd/cdrmldcctv15_1/index.m3u8?BR=td",
+     "https://ldcctvwbcdbd.a.bdydns.com/ldcctvwbcd/cdrmldcctv15_1/index.m3u8?BR=td"
     ],
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
    },
    {
     "name": "央视频-CCTV16-HD",
     "urls": [
-     "webview://https://www.yangshipin.cn/tv/home?pid=600098637"
+     "webview://https://www.yangshipin.cn/tv/home?pid=600098637",
+     "https://ldocctvwbcdtxy.liveplay.myqcloud.com/ldocctvwbcd/cdrmldcctv16_1_td.m3u8",
+     "https://ldncctvwbcdbyte.volcfcdn.com/ldncctvwbcd/cdrmldcctv16_1/index.m3u8?BR=td",
+     "https://ldcctvwbcdbd.a.bdydns.com/ldcctvwbcd/cdrmldcctv16_1/index.m3u8?BR=td"
     ],
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
    },
@@ -124,6 +172,9 @@
    {
     "name": "央视频-CCTV5+",
     "urls": [
+     "https://ldcctvwbcdbd.a.bdydns.com/ldcctvwbcd/cdrmldcctv5plus_1/index.m3u8?BR=td",
+     "https://ldocctvwbcdtxy.liveplay.myqcloud.com/ldocctvwbcd/cdrmldcctv5plus_1_td.m3u8",
+     "https://ldncctvwbcdbyte.volcfcdn.com/ldncctvwbcd/cdrmldcctv5plus_1/index.m3u8?BR=td",
      "webview://https://www.yangshipin.cn/tv/home?pid=600001817"
     ],
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
@@ -131,14 +182,20 @@
    {
     "name": "央视频-CCTV17",
     "urls": [
-     "webview://https://www.yangshipin.cn/tv/home?pid=600001810"
+     "webview://https://www.yangshipin.cn/tv/home?pid=600001810",
+     "https://ldocctvwbcdtxy.liveplay.myqcloud.com/ldocctvwbcd/cdrmldcctv17_1_td.m3u8",
+     "https://ldncctvwbcdbyte.volcfcdn.com/ldncctvwbcd/cdrmldcctv17_1/index.m3u8?BR=td",
+     "https://ldcctvwbcdbd.a.bdydns.com/ldcctvwbcd/cdrmldcctv17_1/index.m3u8?BR=td"
     ],
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
    },
    {
     "name": "央视频-CCTV4K",
     "urls": [
-     "webview://https://www.yangshipin.cn/tv/home?pid=600002264"
+     "webview://https://www.yangshipin.cn/tv/home?pid=600002264",
+     "https://ldocctvwbcdtxy.liveplay.myqcloud.com/ldocctvwbcd/cdrmldcctv4k_1_td.m3u8",
+     "https://ldncctvwbcdbyte.volcfcdn.com/ldncctvwbcd/cdrmldcctv4k_1/index.m3u8?BR=td",
+     "https://ldcctvwbcdbd.a.bdydns.com/ldcctvwbcd/cdrmldcctv4k_1/index.m3u8?BR=td"
     ],
     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
    },
