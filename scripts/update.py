@@ -449,6 +449,7 @@ IPTV4_DROP_HOSTS = ("0472.org", "ebs.co.kr", "streamlock.net", "wns.live")
 # 与直链 m3u8 互为兜底；页面能否出画由浏览器/WebView 决定，不纳入探测分级。
 WEBVIEW_GROUP = "网页直播"
 WEBVIEW_CHANNELS = [
+    ("网页-央视频首页",      "https://www.yangshipin.cn/tv/home"),
     ("网页-CCTV-1综合",      "https://tv.cctv.com/live/cctv1/"),
     ("网页-CCTV-2财经",      "https://tv.cctv.com/live/cctv2/"),
     ("网页-CCTV-3综艺",      "https://tv.cctv.com/live/cctv3/"),
@@ -465,6 +466,73 @@ WEBVIEW_CHANNELS = [
     ("网页-CCTV-14少儿",     "https://tv.cctv.com/live/cctvchild/"),
     ("网页-CCTV-15音乐",     "https://tv.cctv.com/live/cctv15/"),
     ("网页-CCTV-17农业农村", "https://tv.cctv.com/live/cctv17/"),
+]
+
+# ============ 央视频逐条频道（pid 定位，webview 套壳） ============
+# 映射来自活跃维护的开源项目 buhanzhe/NativeWasmTv（ChannelCatalog.java，master）；
+# 页面为 SPA，pid 由前端 JS 读取 query 后请求直播流，仓库只落 webview 入口，不逐条验活。
+YSP_PID_URL = "https://www.yangshipin.cn/tv/home?pid="
+YSP_CHANNELS = [
+    ("CCTV1", "600001859"),
+    ("CCTV2", "600001800"),
+    ("CCTV3", "600001801"),
+    ("CCTV4", "600001814"),
+    ("CCTV5", "600001818"),
+    ("CCTV6", "600108442"),
+    ("CCTV7", "600004092"),
+    ("CCTV8", "600001803"),
+    ("CCTV9", "600004078"),
+    ("CCTV10", "600001805"),
+    ("CCTV11", "600001806"),
+    ("CCTV12", "600001807"),
+    ("CCTV13", "600001811"),
+    ("CCTV14", "600001809"),
+    ("CCTV15", "600001815"),
+    ("CCTV16-HD", "600098637"),
+    ("CCTV16(4K)", "600099502"),
+    ("CCTV5+", "600001817"),
+    ("CCTV17", "600001810"),
+    ("CCTV4K", "600002264"),
+    ("CCTV8K", "600156816"),
+    ("CGTN", "600014550"),
+    ("CGTN法语频道", "600084704"),
+    ("CGTN俄语频道", "600084758"),
+    ("CGTN阿拉伯语频道", "600084782"),
+    ("CGTN西班牙语频道", "600084744"),
+    ("CGTN外语纪录频道", "600084781"),
+    ("北京卫视", "600002309"),
+    ("江苏卫视", "600002521"),
+    ("东方卫视", "600002483"),
+    ("浙江卫视", "600002520"),
+    ("湖南卫视", "600002475"),
+    ("湖北卫视", "600002508"),
+    ("广东卫视", "600002485"),
+    ("广西卫视", "600002509"),
+    ("黑龙江卫视", "600002498"),
+    ("海南卫视", "600002506"),
+    ("重庆卫视", "600002531"),
+    ("深圳卫视", "600002481"),
+    ("四川卫视", "600002516"),
+    ("河南卫视", "600002525"),
+    ("福建东南卫视", "600002484"),
+    ("贵州卫视", "600002490"),
+    ("江西卫视", "600002503"),
+    ("辽宁卫视", "600002505"),
+    ("安徽卫视", "600002532"),
+    ("河北卫视", "600002493"),
+    ("山东卫视", "600002513"),
+    ("天津卫视", "600152137"),
+    ("吉林卫视", "600190405"),
+    ("陕西卫视", "600190400"),
+    ("甘肃卫视", "600190408"),
+    ("宁夏卫视", "600190737"),
+    ("内蒙古卫视", "600190401"),
+    ("云南卫视", "600190402"),
+    ("山西卫视", "600190407"),
+    ("青海卫视", "600190406"),
+    ("西藏卫视", "600190403"),
+    ("中国教育电视台1频道", "600171827"),
+    ("新疆卫视", "600152138"),
 ]
 
 # ============ 电影 / 影视频道 ============
@@ -1184,16 +1252,18 @@ def build_cctv_live():
             lines.append(iname + "," + iurl)
 
     # 网页套壳台：webview:// 官方直播页，独立成组，不验活
-    if WEBVIEW_CHANNELS:
+    if WEBVIEW_CHANNELS or YSP_CHANNELS:
         lines.append(WEBVIEW_GROUP + ",#genre#")
         for wname, wurl in WEBVIEW_CHANNELS:
             lines.append(wname + ",webview://" + wurl)
+        for yname, ypid in YSP_CHANNELS:
+            lines.append("央视频-" + yname + ",webview://" + YSP_PID_URL + ypid)
 
     cctv_channels = len(set(x[0] for x in picked))
     sat_channels = len(set(x[0] for x in (sats or [])))
     movie_channels = len(movie_only)
     iptv4_channels = len(set(n for n, _ in (iptv4 or [])))
-    webview_channels = len(WEBVIEW_CHANNELS)
+    webview_channels = len(WEBVIEW_CHANNELS) + len(YSP_CHANNELS)
     kept = cctv_channels + sat_channels + movie_channels
 
     path = os.path.join(OUTPUT_DIR, "cctv_live.txt")
