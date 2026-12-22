@@ -454,6 +454,12 @@ WEBVIEW_CHANNELS = []
 # 映射来自活跃维护的开源项目 buhanzhe/NativeWasmTv（ChannelCatalog.java，master）；
 # 页面为 SPA，pid 由前端 JS 读取 query 后请求直播流，仓库只落 webview 入口，不逐条验活。
 YSP_PID_URL = "https://www.yangshipin.cn/tv/home?pid="
+# 该页 HTML 内嵌 isMobile()：检测到手机/Android UA 会 location.replace 到 m.yangshipin.cn 并丢掉 pid，
+# 落到手机站首页（没有 pid，播放器也没有清晰度档位）。所以逐条强制桌面 UA，确保走 PC 版播放器。
+YSP_DESKTOP_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                  "(KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36")
+YSP_JSON_NAME = "央视频网页·桌面版"
+YSP_JSON_FILE = "ysp_web.json"
 YSP_CHANNELS = [
     ("CCTV1", "600001859"),
     ("CCTV2", "600001800"),
@@ -1233,17 +1239,13 @@ def build_cctv_live():
         for iname, iurl in iptv4:
             lines.append(iname + "," + iurl)
 
-    # 网页套壳台：只保留央视频逐条 pid 页（含央视 + 卫视），webview:// 前缀，不验活
-    if YSP_CHANNELS:
-        lines.append(WEBVIEW_GROUP + ",#genre#")
-        for yname, ypid in YSP_CHANNELS:
-            lines.append("央视频-" + yname + ",webview://" + YSP_PID_URL + ypid)
+    # 网页套壳台已迁出到独立 JSON 源（txt 无法逐条带桌面 UA），见 build_ysp_web_json()
 
     cctv_channels = len(set(x[0] for x in picked))
     sat_channels = len(set(x[0] for x in (sats or [])))
     movie_channels = len(movie_only)
     iptv4_channels = len(set(n for n, _ in (iptv4 or [])))
-    webview_channels = len(YSP_CHANNELS)
+    webview_channels = 0   # 网页台改由 ysp_web.json 承载，不再计入 txt
     kept = cctv_channels + sat_channels + movie_channels
 
     path = os.path.join(OUTPUT_DIR, "cctv_live.txt")
@@ -1259,6 +1261,34 @@ def build_cctv_live():
     return {
         "name": "抓取直播台",
         "url": "https://lsx9988.github.io/my-tvbox-cfg/output/cctv_live.txt",
+        "group": "直播台",
+    }
+
+
+def build_ysp_web_json():
+    """生成带逐条桌面 UA 的直播 JSON 源（FongMi 解析为 Group 数组）。
+
+    LiveParser.start() 只有拿到 JSON **数组**才走 json 分支（Json.isArray），
+    数组元素是 Group：{"name":..., "channel":[{...Channel...}]}；
+    Channel 的 ua 会经 getHeaders() 变成 User-Agent，BrowserWebView 会真实套用到 WebView，
+    这样页面 isMobile() 判定为桌面，pid 不会被丢，播放器是大画面 PC 版。
+    """
+    if not YSP_CHANNELS:
+        return None
+    channel = []
+    for yname, ypid in YSP_CHANNELS:
+        channel.append({
+            "name": "央视频-" + yname,
+            "urls": ["webview://" + YSP_PID_URL + ypid],
+            "ua": YSP_DESKTOP_UA,
+        })
+    data = [{"name": WEBVIEW_GROUP, "channel": channel}]
+    path = os.path.join(OUTPUT_DIR, YSP_JSON_FILE)
+    _atomic_write(path, json.dumps(data, ensure_ascii=False, indent=1))
+    print("[ysp] 写入 %s：%d 台（逐条桌面 UA，webview:// 套壳）" % (YSP_JSON_FILE, len(channel)))
+    return {
+        "name": YSP_JSON_NAME,
+        "url": "https://lsx9988.github.io/my-tvbox-cfg/output/" + YSP_JSON_FILE,
         "group": "直播台",
     }
 
@@ -1931,6 +1961,9 @@ def main():
             print("[live] 沿用 %d 台 / %d 条线路" % (len(chans), len(rows)))
         if cctv:
             merged["lives"].append(cctv)
+        ysp_web = build_ysp_web_json()
+        if ysp_web:
+            merged["lives"].append(ysp_web)
         # 公开 FTA 入口已按要求撤下，直播只保留「抓取直播台」
         _stage("live+cctv", _t_stage)
 
