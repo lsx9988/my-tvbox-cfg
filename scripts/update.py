@@ -448,25 +448,7 @@ IPTV4_DROP_HOSTS = ("0472.org", "ebs.co.kr", "streamlock.net", "wns.live")
 # FongMi 识别 webview:// 前缀：去掉前缀后用内置 WebView 打开官方网页播放器。
 # 与直链 m3u8 互为兜底；页面能否出画由浏览器/WebView 决定，不纳入探测分级。
 WEBVIEW_GROUP = "网页直播"
-WEBVIEW_CHANNELS = [
-    ("网页-央视频首页",      "https://www.yangshipin.cn/tv/home"),
-    ("网页-CCTV-1综合",      "https://tv.cctv.com/live/cctv1/"),
-    ("网页-CCTV-2财经",      "https://tv.cctv.com/live/cctv2/"),
-    ("网页-CCTV-3综艺",      "https://tv.cctv.com/live/cctv3/"),
-    ("网页-CCTV-4中文国际",  "https://tv.cctv.com/live/cctv4/"),
-    ("网页-CCTV-5体育",      "https://tv.cctv.com/live/cctv5/"),
-    ("网页-CCTV-5+体育赛事", "https://tv.cctv.com/live/cctv5plus/"),
-    ("网页-CCTV-6电影",      "https://tv.cctv.com/live/cctv6/"),
-    ("网页-CCTV-7国防军事",  "https://tv.cctv.com/live/cctv7/"),
-    ("网页-CCTV-8电视剧",    "https://tv.cctv.com/live/cctv8/"),
-    ("网页-CCTV-10科教",     "https://tv.cctv.com/live/cctv10/"),
-    ("网页-CCTV-11戏曲",     "https://tv.cctv.com/live/cctv11/"),
-    ("网页-CCTV-12社会与法", "https://tv.cctv.com/live/cctv12/"),
-    ("网页-CCTV-13新闻",     "https://tv.cctv.com/live/cctv13/"),
-    ("网页-CCTV-14少儿",     "https://tv.cctv.com/live/cctvchild/"),
-    ("网页-CCTV-15音乐",     "https://tv.cctv.com/live/cctv15/"),
-    ("网页-CCTV-17农业农村", "https://tv.cctv.com/live/cctv17/"),
-]
+WEBVIEW_CHANNELS = []
 
 # ============ 央视频逐条频道（pid 定位，webview 套壳） ============
 # 映射来自活跃维护的开源项目 buhanzhe/NativeWasmTv（ChannelCatalog.java，master）；
@@ -1251,11 +1233,9 @@ def build_cctv_live():
         for iname, iurl in iptv4:
             lines.append(iname + "," + iurl)
 
-    # 网页套壳台：webview:// 官方直播页，独立成组，不验活
-    if WEBVIEW_CHANNELS or YSP_CHANNELS:
+    # 网页套壳台：只保留央视频逐条 pid 页（含央视 + 卫视），webview:// 前缀，不验活
+    if YSP_CHANNELS:
         lines.append(WEBVIEW_GROUP + ",#genre#")
-        for wname, wurl in WEBVIEW_CHANNELS:
-            lines.append(wname + ",webview://" + wurl)
         for yname, ypid in YSP_CHANNELS:
             lines.append("央视频-" + yname + ",webview://" + YSP_PID_URL + ypid)
 
@@ -1263,7 +1243,7 @@ def build_cctv_live():
     sat_channels = len(set(x[0] for x in (sats or [])))
     movie_channels = len(movie_only)
     iptv4_channels = len(set(n for n, _ in (iptv4 or [])))
-    webview_channels = len(WEBVIEW_CHANNELS) + len(YSP_CHANNELS)
+    webview_channels = len(YSP_CHANNELS)
     kept = cctv_channels + sat_channels + movie_channels
 
     path = os.path.join(OUTPUT_DIR, "cctv_live.txt")
