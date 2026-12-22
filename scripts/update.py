@@ -460,6 +460,19 @@ YSP_DESKTOP_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 
                   "(KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36")
 YSP_JSON_NAME = "央视频网页·桌面版"
 YSP_JSON_FILE = "ysp_web.json"
+# 网页端受版权限制、页面无流的台：直链放在线路 1，网页套壳退为兜底
+YSP_DIRECT_FIRST = ("CCTV5", "CCTV5+", "CCTV6")
+# 台名 -> 央视官网 CDN 的频道代码（CCTV_CDN 用 {ch} 拼接）；没有映射的（卫视/CGTN/8K）只留网页线路
+YSP_DIRECT_CODES = {
+    "CCTV1": "cctv1", "CCTV2": "cctv2", "CCTV3": "cctv3", "CCTV4": "cctv4",
+    "CCTV5": "cctv5", "CCTV6": "cctv6", "CCTV7": "cctv7", "CCTV8": "cctv8",
+    "CCTV9": "cctv9", "CCTV10": "cctv10", "CCTV11": "cctv11", "CCTV12": "cctv12",
+    "CCTV13": "cctv13", "CCTV14": "cctv14", "CCTV15": "cctv15", "CCTV16-HD": "cctv16",
+    "CCTV5+": "cctv5plus", "CCTV17": "cctv17", "CCTV4K": "cctv4k",
+}
+# 实测：cctv5 / cctv5plus 只在 bdydns(2) 出流，cctv6 只在 myqcloud(0) 出流；
+# 命中的台把可用模板提到第 1 条，避免用户连切两三次线路
+YSP_DIRECT_HINT = {"CCTV5": 2, "CCTV5+": 2, "CCTV6": 0}
 YSP_CHANNELS = [
     ("CCTV1", "600001859"),
     ("CCTV2", "600001800"),
@@ -1277,9 +1290,22 @@ def build_ysp_web_json():
         return None
     channel = []
     for yname, ypid in YSP_CHANNELS:
+        web = "webview://" + YSP_PID_URL + ypid
+        code = YSP_DIRECT_CODES.get(yname, "")
+        direct = []
+        if code:
+            tpls = list(CCTV_CDN)
+            hint = YSP_DIRECT_HINT.get(yname, -1)
+            if 0 <= hint < len(tpls):
+                tpls = [tpls[hint]] + [t for i, t in enumerate(tpls) if i != hint]
+            direct = [t.format(ch=code) for t in tpls]
+        if yname in YSP_DIRECT_FIRST and direct:
+            urls = direct + [web]
+        else:
+            urls = [web] + direct
         channel.append({
             "name": "央视频-" + yname,
-            "urls": ["webview://" + YSP_PID_URL + ypid],
+            "urls": urls,
             "ua": YSP_DESKTOP_UA,
         })
     data = [{"name": WEBVIEW_GROUP, "channel": channel}]
