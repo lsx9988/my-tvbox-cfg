@@ -2123,6 +2123,8 @@ def main():
         KEEP = {
             "tvbox_new.json", "tvbox_lite.json", "sites.json", "lives.json",
             "cctv_live.txt", "status.json", "多仓订阅.json", "history.json",
+            # 网页台桌面 UA 版直播源：由 build_ysp_web_json() 生成，必须保留否则 FongMi 取不到
+            YSP_JSON_FILE,
         }
         removed = []
         for fn in os.listdir(OUTPUT_DIR):
