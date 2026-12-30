@@ -184,6 +184,9 @@ def fix_ext_strings(data):
 INT_FIELDS = (
     "type", "playerType", "searchable", "quickSearch", "filterable",
     "indexs", "timeout", "level", "sort", "style", "flag",
+    # 上游个别站把 changeable 写成字符串（"1"/"true"），不归一会让整份配置
+    # 卡在类型冲突质量门里、每晚自动更新全部作废
+    "changeable",
 )
 
 # FongMi 要求 ext 必须是 JSON 对象，不能是字符串
@@ -198,9 +201,13 @@ def _to_int(v):
     if isinstance(v, float):
         return int(v)
     if isinstance(v, str):
-        t = v.strip()
+        t = v.strip().lower()
         if not t:
             return None
+        if t in ("true", "yes", "on"):
+            return 1
+        if t in ("false", "no", "off"):
+            return 0
         try:
             return int(float(t))
         except Exception:
